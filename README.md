@@ -109,8 +109,19 @@ files, then keeps the APK available for the game's asset loader.
 To upgrade an existing install, replace `hcr.apk`. Changed files are extracted
 again on the next launch. Back up the `save/` folder first.
 
-Launch the application through a title override by holding **R** while
-starting a game or a forwarder. Album/applet mode does not work properly for this port.
+Launch the application through a title override: hold **R** while launching
+any installed game, then choose `hcr_nx` in the Homebrew Menu.
+
+Album/applet mode, including a forwarder that runs as a library applet, does
+not have enough memory for the game. `hcr_nx` detects it and refuses to start
+with an on-screen message instead of crashing.
+
+The game writes diagnostic files to its folder:
+
+- `hcr_nx.log`: log of the current run
+- `hcr_nx_prev.log`: log of the previous run
+- `hcr_nx_crash.log`: appended on every fatal error; addresses are given as
+  `libgame.so + 0x…`
 
 Touchscreen input maps directly to the Android game. Controller input also
 provides a virtual cursor and mapped driving controls.

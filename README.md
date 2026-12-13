@@ -23,7 +23,7 @@ Nintendo Switch. The 1.71.1 APK is still supported.
 
 | Game version | Status |
 | --- | --- |
-| 1.75.0 | Experimental, not yet confirmed on hardware. The shop is listed, but purchases grant nothing. |
+| 1.75.0 | Tested on hardware. |
 | 1.71.1 | Tested on hardware. |
 
 The project provides the Switch-side compatibility layer needed to run the

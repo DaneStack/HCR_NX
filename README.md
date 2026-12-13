@@ -7,7 +7,7 @@
 **Hill Climb Racing on Nintendo Switch**
 
 An unofficial Nintendo Switch port of the Android version of  
-**Hill Climb Racing 1.71.1**
+**Hill Climb Racing 1.75.0** (1.71.1 also supported)
 
 [![Switch](https://img.shields.io/badge/Nintendo_Switch-Homebrew-E60012?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#)
 [![Ko-fi](https://img.shields.io/badge/Support_on_Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flippyy)
@@ -18,8 +18,13 @@ An unofficial Nintendo Switch port of the Android version of
 
 ## About
 
-`hcr_nx` is an experimental port of **Hill Climb Racing Android 1.71.1** to
-Nintendo Switch.
+`hcr_nx` is an experimental port of **Hill Climb Racing Android 1.75.0** to
+Nintendo Switch. The 1.71.1 APK is still supported.
+
+| Game version | Status |
+| --- | --- |
+| 1.75.0 | Experimental, not yet confirmed on hardware. The shop is listed, but purchases grant nothing. |
+| 1.71.1 | Tested on hardware. |
 
 The project provides the Switch-side compatibility layer needed to run the
 Android game code under Horizon OS, including asset loading, JNI shims,
@@ -43,7 +48,19 @@ OpenGL ES, audio, input, and offline platform fallbacks.
 - `switch-libdrm_nouveau`
 - `switch-sdl2`
 - `switch-zlib`
-- Your own legally obtained **Hill Climb Racing 1.71.1 APK**
+- `switch-curl`
+- `switch-mbedtls`
+- Your own legally obtained **Hill Climb Racing 1.75.0 APK**
+
+Install the Switch libraries with devkitPro's package manager:
+
+```bash
+dkp-pacman -S --needed switch-dev switch-mesa switch-libdrm_nouveau \
+  switch-sdl2 switch-zlib switch-curl switch-mbedtls
+```
+
+The Ogg Vorbis decoder (`source/third_party/stb_vorbis.c`, public domain) is
+included in the repository.
 
 ### Compile
 
@@ -68,11 +85,8 @@ make clean
 make -j
 ```
 
-On Windows with WSL and devkitPro installed, run:
-
-```bat
-build_clean.bat
-```
+On Windows, run `make` from the devkitPro MSYS2 shell
+(`C:\devkitPro\msys2\usr\bin\bash.exe -l`).
 
 The build produces `hcr_nx.nro` in this directory.
 
@@ -88,12 +102,15 @@ sdmc:/switch/hcr_nx/
   hcr.apk
 ```
 
-`hcr.apk` must be your legally obtained Android 1.71.1 APK. On first launch,
+`hcr.apk` must be your legally obtained Android 1.75.0 APK. On first launch,
 the loader extracts the required `lib/arm64-v8a/libgame.so` and `assets/`
 files, then keeps the APK available for the game's asset loader.
 
+To upgrade an existing install, replace `hcr.apk`. Changed files are extracted
+again on the next launch. Back up the `save/` folder first.
+
 Launch the application through a title override by holding **R** while
-starting a game. Album/applet mode does not work properly for this port.
+starting a game or a forwarder. Album/applet mode does not work properly for this port.
 
 Touchscreen input maps directly to the Android game. Controller input also
 provides a virtual cursor and mapped driving controls.

@@ -12,8 +12,8 @@ include $(DEVKITPRO)/libnx/switch_rules
 #---------------------------------------------------------------------------------
 TARGET		:=	hcr_nx
 APP_TITLE	:=	Hill Climb Racing
-APP_AUTHOR	:=	Fingersoft / xFlippy
-APP_VERSION	:=	1.1.0
+APP_AUTHOR	:=	Fingersoft / xFlippy / DaneStack
+APP_VERSION	:=	1.2.0
 BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data

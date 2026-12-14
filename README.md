@@ -7,7 +7,7 @@
 **Hill Climb Racing on Nintendo Switch**
 
 An unofficial Nintendo Switch port of the Android version of  
-**Hill Climb Racing 1.75.0** (1.71.1 also supported)
+**Hill Climb Racing 1.75.0**
 
 [![Switch](https://img.shields.io/badge/Nintendo_Switch-Homebrew-E60012?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#)
 [![Ko-fi](https://img.shields.io/badge/Support_on_Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/flippyy)
@@ -19,12 +19,7 @@ An unofficial Nintendo Switch port of the Android version of
 ## About
 
 `hcr_nx` is an experimental port of **Hill Climb Racing Android 1.75.0** to
-Nintendo Switch. The 1.71.1 APK is still supported.
-
-| Game version | Status |
-| --- | --- |
-| 1.75.0 | Tested on hardware. |
-| 1.71.1 | Tested on hardware. |
+Nintendo Switch.
 
 The project provides the Switch-side compatibility layer needed to run the
 Android game code under Horizon OS, including asset loading, JNI shims,
